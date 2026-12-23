@@ -115,13 +115,24 @@ function send() {
     const answer =
       "Buyrug'ingiz qabul qilindi! Hozircha men sinov versiyasiman. Keyingi bosqichda haqiqiy AI imkoniyatlarini qo'shamiz.";
     addMessage(answer, "");
+    speak(answer);
   }, 500);
 }
 
 input.addEventListener("keydown", e => {
   if (e.key === "Enter") send();
 });
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
 
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "uz-UZ";
+  speech.rate = 1;
+
+  window.speechSynthesis.speak(speech);
+}
 function listen() {
   const Speech = window.SpeechRecognition ||
                 window.webkitSpeechRecognition;
