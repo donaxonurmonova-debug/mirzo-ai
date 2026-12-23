@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirzo AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+.app {
+  width: 100%;
+  max-width: 650px;
+  height: 85vh;
+  background: #1b2739;
+  border: 1px solid #34445c;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+header {
+  padding: 20px;
+  background: #24354d;
+  text-align: center;
+}
+header h2 { margin: 0 0 7px; }
+.status { color: #54df9b; font-size: 13px; }
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+.message {
+  background: #30415b;
+  padding: 13px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.user { background: #1764ae; margin-left: 35px; }
+.controls { padding: 15px; display: flex; gap: 8px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  background: #2878df;
+  color: white;
+  cursor: pointer;
+}
+button:hover { background: #155bb5; }
+#voice { background: #16865d; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h2>🤖 MIRZO AI</h2>
+    <div class="status">● Shaxsiy AI yordamchingiz</div>
+  </header>
+
+  <div id="chat">
+    <div class="message">
+      Assalomu alaykum! Men Mirzo AI.
+      Sizga qanday yordam beray?
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="input" placeholder="Buyruq yozing...">
+    <button onclick="send()">Yuborish</button>
+    <button id="voice" onclick="listen()">🎤</button>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function send() {
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    const answer =
+      "Buyrug'ingiz qabul qilindi! Hozircha men sinov versiyasiman. Keyingi bosqichda haqiqiy AI imkoniyatlarini qo'shamiz.";
+    addMessage(answer, "");
+  }, 500);
+}
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") send();
+});
+
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    addMessage("Ovozli boshqaruv bu brauzerda qo'llab-quvvatlanmaydi.", "");
+    return;
+  }
+
+  const recognition = new Speech();
+  recognition.lang = "uz-UZ";
+  recognition.onresult = e => {
+    input.value = e.results[0][0].transcript;
+    send();
+  };
+  recognition.onerror = () => {
+    addMessage("Ovoz aniqlanmadi. Qayta urinib ko'ring.", "");
+  };
+  recognition.start();
+}
+</script>
+</body>
+</html>
